@@ -1,0 +1,52 @@
+:root{--gold:#e1c39a;--pale:#eee5d5}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030504;color:var(--pale);font-family:Georgia,"Times New Roman",serif}button{font:inherit;cursor:pointer;color:var(--gold);background:#0c100ee8;border:1px solid #b69a6b;padding:1rem 2rem;letter-spacing:.15em;font-size:.75rem;min-height:48px;transition:background .2s}button:hover{background:#333126}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}button:disabled{opacity:.5;cursor:wait}[hidden]{display:none!important}#world,#eyes,#vignette,#fog{position:fixed;inset:0;pointer-events:none}#world{z-index:0;overflow:hidden}.scene{position:absolute;inset:-4%;background-position:center;background-size:cover;opacity:0;transform:scale(1.045);will-change:transform,opacity;transition:opacity 1.4s ease,transform 4.3s cubic-bezier(.12,.64,.23,1),filter 1.3s ease}.scene.active{opacity:1}.scene.walking{transform:scale(1.22) translateY(1.5%)}.scene.retreating{transform:scale(.97) translateY(-1%)}#fog{background:radial-gradient(ellipse at 55% 65%,#c0bba21c,transparent 43%);filter:blur(40px);animation:drift 13s ease-in-out infinite alternate}#vignette{background:radial-gradient(ellipse at center,transparent 23%,#010201c9 100%)}@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(4%)}}#eyes{z-index:4}#eyes::before,#eyes::after{content:"";position:absolute;left:0;right:0;height:51%;background:#010202;transition:transform .9s ease-in-out}#eyes::before{top:0;transform:translateY(-102%)}#eyes::after{bottom:0;transform:translateY(102%)}#eyes.closed::before,#eyes.closed::after{transform:translateY(0)}header,footer{position:fixed;z-index:7;left:3%;right:3%;display:flex;justify-content:space-between;align-items:center;letter-spacing:.18em;font-size:.67rem;text-shadow:0 2px 12px #000}header{top:2%}footer{bottom:2%;color:#c1ac8b}header button{padding:.55rem .8rem;font-size:.64rem;min-height:35px}main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;text-align:center;padding:5.5rem 1rem 4rem;pointer-events:none}main section{pointer-events:auto;width:min(790px,100%)}.eyebrow,.subtitle,.hint{letter-spacing:.18em;font-size:.72rem;color:#d7c19c}.eyebrow{margin-bottom:1.7rem}h1{font-size:clamp(3.8rem,10vw,8rem);font-style:italic;font-weight:400;color:var(--gold);margin:.2rem 0}.subtitle{margin:0 0 2.5rem}#landing>p:not(.eyebrow):not(.subtitle):not(.hint){font-size:1.15rem;line-height:1.7}blockquote{font-size:clamp(1.5rem,3vw,2.3rem);font-style:italic;color:var(--gold);margin:2.3rem auto}.hint{font-size:.65rem;line-height:1.8;color:#d5c8b3;margin-top:1.2rem}#reading{padding:2rem 1.5rem;background:radial-gradient(ellipse at center,#050806ed 0%,#050806bd 43%,transparent 78%)}#poem{white-space:pre-line;font-size:clamp(1.8rem,4vw,3.3rem);line-height:1.3;font-weight:400;font-style:italic;color:#f0d6ae;text-shadow:0 3px 18px #000;margin:1.3rem auto}#description{font-size:clamp(1rem,1.65vw,1.18rem);line-height:1.7;text-shadow:0 2px 12px #000;max-width:630px;margin:1.1rem auto 1.8rem}#reading.travelling{pointer-events:none;background:none}#reading.travelling>*{visibility:hidden}body.dark-reading #reading{background:none}body.dark-reading #reading>*{text-shadow:none}body.dark-reading #world{opacity:0}body.dark-reading #vignette{opacity:0}body.blurry .scene{filter:blur(16px)}body.soft .scene{filter:blur(8px)}#pathHotspot{position:fixed;z-index:6;bottom:9%;left:50%;transform:translateX(-50%);background:#0c100ec9;min-width:250px}#pathHotspot:hover{background:#2e3024}body.reduced *{animation:none!important;transition-duration:.05s!important}@media(max-width:600px){#reading{padding:1rem .3rem}#poem{font-size:clamp(1.55rem,6vw,2.35rem)}header,footer{font-size:.53rem}button{padding:.85rem 1rem}#description{font-size:.95rem}#pathHotspot{bottom:8%;min-width:0;width:calc(100% - 2rem)}}
+/* V7: a single navigation control, restrained reading, and opaque eyelid transition. */
+#reading{width:min(720px,100%);padding:1.2rem 1.4rem;background:radial-gradient(ellipse at center,rgba(2,5,4,.88),rgba(2,5,4,.52) 52%,transparent 78%)}
+#poem{font-size:clamp(1.45rem,2.5vw,2.15rem);line-height:1.43;max-width:690px;margin:1rem auto;overflow-wrap:break-word}
+#description{font-size:clamp(.95rem,1.25vw,1.08rem);margin:.7rem auto 1.4rem;max-width:570px}
+#reading .eyebrow{margin-bottom:.9rem}
+#eyes{z-index:20;overflow:hidden;background:transparent;transition:background-color 0s linear .9s}
+#eyes.closed{background:#000;transition:background-color 0s linear .9s}
+#eyes::before,#eyes::after{height:52%;background:#000;transition:transform .9s cubic-bezier(.52,.04,.48,.96);will-change:transform}
+#eyes::before{border-radius:0 0 50% 50% / 0 0 7% 7%}
+#eyes::after{border-radius:50% 50% 0 0 / 7% 7% 0 0}
+#eyes.closed::before,#eyes.closed::after{transform:translateY(0)}
+body.dark-reading #world{opacity:0}
+body.dark-reading #reading{background:none}
+body.dark-reading #reading>*{text-shadow:none}
+#reading.travelling{pointer-events:none}
+#reading.travelling>*{visibility:hidden}
+@media(max-width:600px){#poem{font-size:clamp(1.35rem,5vw,1.85rem)}#reading{padding:.8rem .5rem}#description{font-size:.9rem}}
+
+/* Blink repair: opaque flat lids, no gap, and no controls during transition. */
+#eyes{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;background:transparent!important;transition:none!important}
+#eyes::before,#eyes::after{position:absolute;left:0;width:100%;height:51%;border-radius:0!important;background:#000;transition:transform .85s cubic-bezier(.55,.03,.45,.97)}
+#eyes::before{top:0;transform:translateY(-101%)}
+#eyes::after{bottom:0;transform:translateY(101%)}
+#eyes.closed::before,#eyes.closed::after{transform:translateY(0)}
+body.transitioning main,body.transitioning header,body.transitioning footer{visibility:hidden!important}
+body.transitioning #eyes{pointer-events:auto}
+body.transitioning #world{pointer-events:none}
+
+/* Opening: the blurred wood is only visible between passages. */
+body.opening-glimpse .scene{filter:blur(var(--opening-blur,18px))!important}
+body.opening-glimpse main,body.opening-glimpse header,body.opening-glimpse footer{visibility:hidden!important}
+/* Let the subtitle read as a deliberate second line of the title. */
+#landing .subtitle{font-size:clamp(.95rem,1.8vw,1.35rem);letter-spacing:.24em;margin:1rem 0 3rem;color:#f0d7ad}
+#landing h1{margin-bottom:.25rem}
+
+/* Inferno gate: retain artwork clarity and keep reading legible. */
+body:has(#reading:not([hidden])) #reading{backdrop-filter:none}
+
+/* Part I: responsive title and readable dark-wood passages */
+#landing .eyebrow{color:#c6ae8a}#landing .subtitle{letter-spacing:.25em}body:has(#reading:not([hidden])) #reading{max-height:84svh;overflow-y:auto}body:has(#reading:not([hidden])) #reading::-webkit-scrollbar{width:5px}body:has(#reading:not([hidden])) #reading::-webkit-scrollbar-thumb{background:#77644b}
+
+/* At the earth's center, the horizon rolls as down becomes up. */
+body.earth-reversed #world{transform:rotate(180deg);transition:transform 3.5s ease-in-out}
+body:not(.earth-reversed) #world{transform:rotate(0);transition:transform 3.5s ease-in-out}
+body.reduced #world{transition:none!important}
+
+/* V14: full-bleed panoramic scenes, avoiding letterboxed artwork. */
+.scene{inset:0;background-size:cover;background-position:50% 50%;transform:scale(1.02)}
+.scene.active{transform:scale(1.045)}
+#world{background:#050504}
+@media(min-aspect-ratio:17/9){.scene{background-position:center center}}
