@@ -50,3 +50,10 @@ body.reduced #world{transition:none!important}
 .scene.active{transform:scale(1.045)}
 #world{background:#050504}
 @media(min-aspect-ratio:17/9){.scene{background-position:center center}}
+
+/* V15: verse first, interpretation second. */
+#landing blockquote,#poem{font-style:normal}#reading{width:min(940px,100%)}#poem{white-space:pre-wrap;font-size:clamp(1.25rem,2.3vw,2.05rem);line-height:1.5;max-width:880px}#interpretation{opacity:0;visibility:hidden;transition:none}#interpretation.revealed{opacity:1;visibility:visible;transition:none}#plainLanguage{font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.5;color:#eee5d5;max-width:680px;margin:.8rem auto .3rem}#description{color:#c9c2b7;margin:.4rem auto 1.2rem;font-size:.95rem} .verse-accent{color:#DC143C}#landing a{color:var(--gold)}@media(max-width:600px){#poem{font-size:clamp(1.1rem,4.6vw,1.65rem)}}
+
+/* Hide the entire reading group during travel, including explicitly visible descendants. */
+#reading.travelling, #reading.travelling *, body.transitioning #reading *, body.opening-glimpse #reading * { visibility:hidden!important; }
+#reading.travelling #interpretation { opacity:0; transition:none; }

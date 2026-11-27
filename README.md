@@ -1,4 +1,4 @@
-# Contrapasso: The Digital Inferno — V12
+# Contrapasso: The Digital Inferno — V15
 
 Open `index.html` in a browser. All audio and images are included locally.
 
@@ -32,3 +32,6 @@ V13: The suffering-souls recording begins at a stronger section rather than its 
 - Full-bleed Minos and Cocytus panoramic art; new distant Lucifer approach.
 - The ascent uses a rocky subterranean cavern rather than the opening forest; stars remain the final reveal.
 - Original audio and interactive story controls retained.
+
+## V15 workshop revisions
+Verse typography, delayed plain-language paraphrases (3 seconds), selected crimson words, and a linked author’s note. Existing scene descriptions remain as contextual narration. Source links and quotations should be verified before final publication.
